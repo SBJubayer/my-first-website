@@ -14,7 +14,7 @@
 
   nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:14px 6%; background:rgba(5,7,13,.8); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
   .logo { font-family:Consolas,monospace; color:var(--a); font-weight:bold; font-size:1.1rem; }
-  .links { display:flex; gap:26px; align-items:center; }
+  .links { display:flex; gap:22px; align-items:center; }
   .links a { color:var(--txt); text-decoration:none; font-size:.95rem; opacity:.85; }
   .links a:hover { color:var(--a); opacity:1; }
   .lang { display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden; }
@@ -34,7 +34,7 @@
   .term .bar { padding:8px 12px; border-bottom:1px solid var(--line); color:var(--mute); font-size:.75rem; }
   .term .bar i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; background:#ff5f56; }
   .term .bar i:nth-child(2) { background:#ffbd2e; } .term .bar i:nth-child(3) { background:#27c93f; }
-  #termText { padding:14px; min-height:120px; white-space:pre-wrap; color:#7ee787; }
+  #termText { padding:14px; min-height:140px; white-space:pre-wrap; color:#7ee787; }
   #brain { width:100%; max-width:560px; aspect-ratio:1; justify-self:center; }
 
   section { max-width:1000px; margin:0 auto; padding:70px 6%; }
@@ -50,12 +50,31 @@
   .card p { color:var(--mute); font-size:.9rem; }
   .chips { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
   .chips span { background:var(--card); border:1px solid var(--line); padding:9px 20px; border-radius:22px; }
+
+  /* Favourites folders */
+  .folder { cursor:pointer; padding:14px; }
+  .folder .cover { height:150px; border-radius:10px; margin-bottom:12px; display:flex; align-items:center; justify-content:center; font-size:3.2rem; background:linear-gradient(135deg,#101a30,#1b1240) center/cover no-repeat; }
+  .folder .cnt { font-size:.8rem; color:var(--mute); }
+
+  /* Gallery overlay */
+  .ov { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; padding:20px; }
+  .ov.show { display:flex; }
+  #gal .box { width:min(1000px,100%); max-height:90vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  #gal .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  #gal .top button { background:none; border:1px solid var(--line); color:var(--txt); width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem; }
+  .pics { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
+  .pics img { width:100%; height:170px; object-fit:cover; border-radius:8px; cursor:zoom-in; border:1px solid var(--line); transition:transform .2s; }
+  .pics img:hover { transform:scale(1.03); }
+  .empty { color:var(--mute); text-align:center; padding:30px 10px; grid-column:1/-1; }
+  #lb { z-index:60; cursor:zoom-out; }
+  #lb img { max-width:95vw; max-height:92vh; border-radius:8px; }
+
   .contact a.mail { display:block; text-align:center; font-size:1.2rem; color:var(--a); text-decoration:none; margin:10px 0 22px; word-break:break-all; }
   .contact .row { text-align:center; }
   footer { text-align:center; padding:30px; color:var(--mute); border-top:1px solid var(--line); }
   footer a { color:var(--a); text-decoration:none; }
 
-  @media (max-width:820px) {
+  @media (max-width:900px) {
     header { grid-template-columns:1fr; text-align:center; }
     header p.lead, .term { margin-left:auto; margin-right:auto; }
     .term { text-align:left; }
@@ -73,6 +92,7 @@
     <a href="#skills" data-i18n="nav_skills">Skills</a>
     <a href="#languages" data-i18n="nav_lang">Languages</a>
     <a href="#certs" data-i18n="nav_certs">Certificates</a>
+    <a href="#fav" data-i18n="nav_fav">Favourites</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
     <div class="lang">
       <button id="btnEn" class="on" onclick="setLang('en')">EN</button>
@@ -99,11 +119,11 @@
 <section id="about">
   <h2 data-i18n="about_h">About Me</h2>
   <p class="sub" data-i18n="about_sub">Who I am</p>
-  <p class="about" data-i18n="about_p">I am a web developer who speaks seven languages. Besides coding, I work as a graphic designer and a photo and video editor, turning ideas into clean and creative digital work.</p>
+  <p class="about" data-i18n="about_p">I am a web developer who speaks seven languages. I love anime and Japanese culture. Besides coding, I work as a graphic designer, SEO specialist and photo and video editor, and I was trained by the Bangladesh Army.</p>
   <div class="stats">
     <div class="card"><div class="num" data-count="7">0</div><p data-i18n="st1">Languages Spoken</p></div>
-    <div class="card"><div class="num" data-count="4">0</div><p data-i18n="st2">Core Skills</p></div>
-    <div class="card"><div class="num" data-count="2">0</div><p data-i18n="st3">Certificates</p></div>
+    <div class="card"><div class="num" data-count="5">0</div><p data-i18n="st2">Core Skills</p></div>
+    <div class="card"><div class="num" data-count="4">0</div><p data-i18n="st3">Certificates</p></div>
   </div>
 </section>
 
@@ -113,8 +133,9 @@
   <div class="grid">
     <div class="card"><div class="ico">💻</div><h3 data-i18n="s1">Web Development</h3><p data-i18n="s1d">Responsive, fast and modern websites.</p></div>
     <div class="card"><div class="ico">🎨</div><h3 data-i18n="s2">Graphic Design</h3><p data-i18n="s2d">Logos, posters and social media designs.</p></div>
-    <div class="card"><div class="ico">🖥️</div><h3>COE</h3><p data-i18n="s3d">Professional skill in COE.</p></div>
+    <div class="card"><div class="ico">🔎</div><h3 data-i18n="s3">SEO</h3><p data-i18n="s3d">Search Engine Optimization to help websites rank higher.</p></div>
     <div class="card"><div class="ico">🎬</div><h3 data-i18n="s4">Photo &amp; Video Editing</h3><p data-i18n="s4d">Clean edits, color work and motion.</p></div>
+    <div class="card"><div class="ico">🎖️</div><h3 data-i18n="s5">Trained by Bangladesh Army</h3><p data-i18n="s5d">Discipline, teamwork and physical fitness.</p></div>
   </div>
 </section>
 
@@ -129,10 +150,26 @@
 
 <section id="certs">
   <h2 data-i18n="ce_h">Certificates</h2>
-  <p class="sub" data-i18n="ce_sub">Education &amp; qualifications</p>
+  <p class="sub" data-i18n="ce_sub">Education &amp; Japanese language exams</p>
   <div class="grid">
     <div class="card"><div class="ico">🎓</div><h3>HSC</h3><p data-i18n="c1d">Higher Secondary Certificate</p></div>
-    <div class="card"><div class="ico">🇯🇵</div><h3 data-i18n="c2">Japanese Language</h3><p data-i18n="c2d">Japanese language certificate</p></div>
+    <div class="card"><div class="ico">🇯🇵</div><h3>JLPT</h3><p data-i18n="c2d">Japanese-Language Proficiency Test</p></div>
+    <div class="card"><div class="ico">🇯🇵</div><h3>NAT</h3><p data-i18n="c3d">Japanese language exam</p></div>
+    <div class="card"><div class="ico">🇯🇵</div><h3>JLCT</h3><p data-i18n="c4d">Japanese language exam</p></div>
+  </div>
+</section>
+
+<section id="fav">
+  <h2 data-i18n="fv_h">My Favourites</h2>
+  <p class="sub" data-i18n="fv_sub">Click a folder to see my photos</p>
+  <div class="grid">
+    <div class="card folder" data-folder="anime"><div class="cover">🗡️</div><h3 data-i18n="f1">Anime</h3><p class="cnt"></p></div>
+    <div class="card folder" data-folder="bangladesh"><div class="cover">🇧🇩</div><h3 data-i18n="f2">Bangladesh</h3><p class="cnt"></p></div>
+    <div class="card folder" data-folder="japan"><div class="cover">🇯🇵</div><h3 data-i18n="f3">Japan</h3><p class="cnt"></p></div>
+    <div class="card folder" data-folder="my-photo"><div class="cover">🧑</div><h3 data-i18n="f4">My Photo</h3><p class="cnt"></p></div>
+    <div class="card folder" data-folder="coding"><div class="cover">💻</div><h3 data-i18n="f5">Coding</h3><p class="cnt"></p></div>
+    <div class="card folder" data-folder="my-school"><div class="cover">🏫</div><h3 data-i18n="f6">My School</h3><p class="cnt"></p></div>
+    <div class="card folder" data-folder="my-photography"><div class="cover">📷</div><h3 data-i18n="f7">My Photography</h3><p class="cnt"></p></div>
   </div>
 </section>
 
@@ -148,34 +185,46 @@
 
 <footer>© 2026 Manna Md Jubayer Hossain · <a href="https://github.com/SBJubayer" target="_blank" rel="noopener">GitHub</a></footer>
 
+<div id="gal" class="ov" onclick="if(event.target===this)closeGal()">
+  <div class="box">
+    <div class="top"><h3 id="galT"></h3><button onclick="closeGal()">✕</button></div>
+    <div id="galG" class="pics"></div>
+  </div>
+</div>
+<div id="lb" class="ov" onclick="this.classList.remove('show')"><img id="lbImg" alt=""></div>
+
 <script>
 /* ---------- Language dictionary ---------- */
 const T = {
-  en: {},  // English text is already in the HTML
   ja: {
-    nav_about:"紹介", nav_skills:"スキル", nav_lang:"言語", nav_certs:"資格", nav_contact:"連絡先",
+    nav_about:"紹介", nav_skills:"スキル", nav_lang:"言語", nav_certs:"資格", nav_fav:"お気に入り", nav_contact:"連絡先",
     tag:">_ ウェブ開発者", name:"マンナ・モハンマド・ジュバイヤー・ホサイン",
     lead:"モダンなウェブサイトとビジュアルコンテンツを制作しています。コード、デザイン、テクノロジーが大好きな多言語クリエイターです。",
     cta1:"一緒に仕事をする", cta2:"スキルを見る",
     about_h:"私について", about_sub:"自己紹介",
-    about_p:"7つの言語を話すウェブ開発者です。コーディングに加えて、グラフィックデザイナー、写真・動画編集者としても活動し、アイデアをクリーンで創造的なデジタル作品に変えています。",
+    about_p:"7つの言語を話すウェブ開発者です。アニメと日本文化が大好きです。コーディングに加えて、グラフィックデザイナー、SEO、写真・動画編集の仕事をしており、バングラデシュ軍の訓練を受けています。",
     st1:"話せる言語", st2:"主なスキル", st3:"資格",
     sk_h:"スキル", sk_sub:"できること",
     s1:"ウェブ開発", s1d:"レスポンシブで高速、モダンなウェブサイト。",
     s2:"グラフィックデザイン", s2d:"ロゴ、ポスター、SNS用デザイン。",
-    s3d:"COEに関する専門スキル。",
+    s3:"SEO", s3d:"検索エンジン最適化で、サイトの検索順位を高めます。",
     s4:"写真・動画編集", s4d:"きれいな編集、色補正、モーション。",
+    s5:"バングラデシュ軍の訓練", s5d:"規律、チームワーク、体力。",
     lg_h:"言語", lg_sub:"対応できる言語",
     l1:"ベンガル語", l2:"ヒンディー語", l3:"日本語", l4:"英語", l5:"アラビア語", l6:"ネパール語", l7:"ウルドゥー語",
-    ce_h:"資格", ce_sub:"学歴・資格",
-    c1d:"高等中等教育修了証 (HSC)", c2:"日本語", c2d:"日本語の資格",
+    ce_h:"資格", ce_sub:"学歴・日本語試験",
+    c1d:"高等中等教育修了証", c2d:"日本語能力試験", c3d:"日本語の試験", c4d:"日本語の試験",
+    fv_h:"お気に入り", fv_sub:"フォルダをクリックして写真を見る",
+    f1:"アニメ", f2:"バングラデシュ", f3:"日本", f4:"私の写真", f5:"コーディング", f6:"私の学校", f7:"私の写真撮影",
     ct_h:"連絡先", ct_sub:"プロジェクトのご相談はメールでどうぞ。", ct_btn:"メールを送る"
   }
 };
 const original = {};
 document.querySelectorAll("[data-i18n]").forEach(el => original[el.dataset.i18n] = el.innerHTML);
+let LANG = "en";
 
 function setLang(l) {
+  LANG = l;
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const k = el.dataset.i18n;
@@ -184,9 +233,62 @@ function setLang(l) {
   document.getElementById("btnEn").classList.toggle("on", l === "en");
   document.getElementById("btnJa").classList.toggle("on", l === "ja");
   document.title = l === "ja" ? "マンナ・ジュバイヤー | ウェブ開発者" : "Manna Md Jubayer Hossain | Web Developer";
+  renderCounts();
   try { localStorage.setItem("lang", l); } catch (e) {}
 }
-try { const s = localStorage.getItem("lang"); if (s === "ja") setLang("ja"); } catch (e) {}
+
+/* ---------- Favourites: photos are read from images/<folder>/ in this repo ---------- */
+const REPO = "SBJubayer/my-first-website", BRANCH = "main";
+const photos = {};   // { folderName: [url, url, ...] }
+
+async function loadPhotos() {
+  try {
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/" + BRANCH + "?recursive=1");
+    const d = await r.json();
+    (d.tree || []).forEach(f => {
+      const m = f.path.match(/^images\/([^\/]+)\/(.+\.(jpe?g|png|gif|webp|avif))$/i);
+      if (m) (photos[m[1].toLowerCase()] = photos[m[1].toLowerCase()] || []).push(f.path.split("/").map(encodeURIComponent).join("/"));
+    });
+  } catch (e) {}
+  document.querySelectorAll(".folder").forEach(f => {
+    const list = photos[f.dataset.folder];
+    if (list && list.length) {
+      const c = f.querySelector(".cover");
+      c.style.backgroundImage = "url('" + list[0] + "')";
+      c.textContent = "";
+    }
+  });
+  renderCounts();
+}
+function renderCounts() {
+  document.querySelectorAll(".folder").forEach(f => {
+    const n = (photos[f.dataset.folder] || []).length;
+    f.querySelector(".cnt").textContent = LANG === "ja" ? n + " 枚の写真" : n + (n === 1 ? " photo" : " photos");
+  });
+}
+document.querySelectorAll(".folder").forEach(f => f.addEventListener("click", () => openGal(f)));
+
+function openGal(f) {
+  const slug = f.dataset.folder, list = photos[slug] || [];
+  document.getElementById("galT").textContent = f.querySelector("h3").textContent;
+  const g = document.getElementById("galG"); g.innerHTML = "";
+  if (!list.length) {
+    const p = document.createElement("p"); p.className = "empty";
+    p.textContent = LANG === "ja" ? "まだ写真がありません。" : "No photos yet.";
+    g.appendChild(p);
+  }
+  list.forEach(u => {
+    const im = document.createElement("img"); im.src = u; im.loading = "lazy"; im.alt = slug;
+    im.onclick = () => { document.getElementById("lbImg").src = u; document.getElementById("lb").classList.add("show"); };
+    g.appendChild(im);
+  });
+  document.getElementById("gal").classList.add("show");
+}
+function closeGal() { document.getElementById("gal").classList.remove("show"); }
+addEventListener("keydown", e => { if (e.key === "Escape") { closeGal(); document.getElementById("lb").classList.remove("show"); } });
+
+loadPhotos();
+try { if (localStorage.getItem("lang") === "ja") setLang("ja"); } catch (e) {}
 
 /* ---------- Falling code numbers ---------- */
 const rc = document.getElementById("rain"), rx = rc.getContext("2d");
@@ -251,7 +353,7 @@ function brainLoop(t) {
 requestAnimationFrame(brainLoop);
 
 /* ---------- Terminal typing ---------- */
-const lines = ["$ whoami", "> Jubayer — Web Developer", "$ ls skills/", "web_development  graphic_design", "COE  photo_video_editing", "$ echo $LANGUAGES", "bn hi ja en ar ne ur"];
+const lines = ["$ whoami", "> Jubayer - Web Developer", "$ ls skills/", "web_development  graphic_design", "SEO  photo_video_editing", "army_training", "$ echo $LANGUAGES", "bn hi ja en ar ne ur"];
 const tt = document.getElementById("termText"); let li = 0, ci = 0, out = "";
 function type() {
   if (li >= lines.length) return;
