@@ -1,13 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My First Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manna Md Jubayer Hossain | Web Developer</title>
+<style>
+  :root { --bg:#05070d; --card:#0b111d; --line:#1b2740; --txt:#e6edf3; --mute:#8b98ad; --a:#38bdf8; --b:#8b5cf6; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Segoe UI","Yu Gothic",Meiryo,Arial,sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; overflow-x:hidden; }
+  #rain { position:fixed; inset:0; z-index:0; opacity:.35; }
+  nav, header, section, footer { position:relative; z-index:1; }
+
+  nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:14px 6%; background:rgba(5,7,13,.8); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .logo { font-family:Consolas,monospace; color:var(--a); font-weight:bold; font-size:1.1rem; }
+  .links { display:flex; gap:26px; align-items:center; }
+  .links a { color:var(--txt); text-decoration:none; font-size:.95rem; opacity:.85; }
+  .links a:hover { color:var(--a); opacity:1; }
+  .lang { display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .lang button { background:none; border:none; color:var(--mute); padding:6px 14px; cursor:pointer; font-size:.85rem; }
+  .lang button.on { background:linear-gradient(135deg,var(--a),var(--b)); color:#fff; }
+
+  header { min-height:90vh; display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:20px; padding:40px 6%; }
+  .tag { display:inline-block; font-family:Consolas,monospace; font-size:.85rem; color:var(--a); border:1px solid var(--line); background:var(--card); padding:5px 14px; border-radius:20px; margin-bottom:18px; }
+  h1 { font-size:clamp(2rem,4.5vw,3.4rem); line-height:1.15; margin-bottom:16px; }
+  h1 span { background:linear-gradient(135deg,var(--a),var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header p.lead { color:var(--mute); max-width:520px; margin-bottom:26px; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:30px; text-decoration:none; font-weight:600; margin:0 10px 10px 0; transition:transform .2s; }
+  .btn:hover { transform:translateY(-3px); }
+  .btn.p { background:linear-gradient(135deg,var(--a),var(--b)); color:#fff; }
+  .btn.s { border:1px solid var(--line); color:var(--txt); background:var(--card); }
+  .term { margin-top:26px; max-width:480px; background:#070b14; border:1px solid var(--line); border-radius:10px; font-family:Consolas,monospace; font-size:.85rem; }
+  .term .bar { padding:8px 12px; border-bottom:1px solid var(--line); color:var(--mute); font-size:.75rem; }
+  .term .bar i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; background:#ff5f56; }
+  .term .bar i:nth-child(2) { background:#ffbd2e; } .term .bar i:nth-child(3) { background:#27c93f; }
+  #termText { padding:14px; min-height:120px; white-space:pre-wrap; color:#7ee787; }
+  #brain { width:100%; max-width:560px; aspect-ratio:1; justify-self:center; }
+
+  section { max-width:1000px; margin:0 auto; padding:70px 6%; }
+  h2 { font-size:1.9rem; text-align:center; margin-bottom:8px; }
+  .sub { text-align:center; color:var(--mute); margin-bottom:36px; }
+  .about { text-align:center; color:var(--mute); max-width:700px; margin:0 auto 34px; }
+  .stats, .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; text-align:center; transition:.25s; }
+  .card:hover { transform:translateY(-6px); border-color:var(--a); box-shadow:0 8px 30px rgba(56,189,248,.12); }
+  .num { font-size:2.2rem; font-weight:700; color:var(--a); }
+  .card .ico { font-size:2rem; margin-bottom:8px; }
+  .card h3 { margin-bottom:6px; }
+  .card p { color:var(--mute); font-size:.9rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .chips span { background:var(--card); border:1px solid var(--line); padding:9px 20px; border-radius:22px; }
+  .contact a.mail { display:block; text-align:center; font-size:1.2rem; color:var(--a); text-decoration:none; margin:10px 0 22px; word-break:break-all; }
+  .contact .row { text-align:center; }
+  footer { text-align:center; padding:30px; color:var(--mute); border-top:1px solid var(--line); }
+  footer a { color:var(--a); text-decoration:none; }
+
+  @media (max-width:820px) {
+    header { grid-template-columns:1fr; text-align:center; }
+    header p.lead, .term { margin-left:auto; margin-right:auto; }
+    .term { text-align:left; }
+    .links a { display:none; }
+  }
+</style>
 </head>
 <body>
+<canvas id="rain"></canvas>
 
-    <h1>im ready to done .. okay !</h1>
-    <p>This is my first website using gitHub.</p>
+<nav>
+  <div class="logo">&lt;/&gt; Jubayer</div>
+  <div class="links">
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a>
+    <a href="#languages" data-i18n="nav_lang">Languages</a>
+    <a href="#certs" data-i18n="nav_certs">Certificates</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <div class="lang">
+      <button id="btnEn" class="on" onclick="setLang('en')">EN</button>
+      <button id="btnJa" onclick="setLang('ja')">日本語</button>
+    </div>
+  </div>
+</nav>
 
+<header>
+  <div>
+    <span class="tag" data-i18n="tag">&gt;_ Web Developer</span>
+    <h1><span data-i18n="name">MANNA MD JUBAYER HOSSAIN</span></h1>
+    <p class="lead" data-i18n="lead">I build modern websites and create visual content. A multilingual creator who loves code, design and technology.</p>
+    <a class="btn p" href="#contact" data-i18n="cta1">Let's work together</a>
+    <a class="btn s" href="#skills" data-i18n="cta2">View my skills</a>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i> jubayer@portfolio ~</div>
+      <div id="termText"></div>
+    </div>
+  </div>
+  <canvas id="brain" width="700" height="700"></canvas>
+</header>
+
+<section id="about">
+  <h2 data-i18n="about_h">About Me</h2>
+  <p class="sub" data-i18n="about_sub">Who I am</p>
+  <p class="about" data-i18n="about_p">I am a web developer who speaks seven languages. Besides coding, I work as a graphic designer and a photo and video editor, turning ideas into clean and creative digital work.</p>
+  <div class="stats">
+    <div class="card"><div class="num" data-count="7">0</div><p data-i18n="st1">Languages Spoken</p></div>
+    <div class="card"><div class="num" data-count="4">0</div><p data-i18n="st2">Core Skills</p></div>
+    <div class="card"><div class="num" data-count="2">0</div><p data-i18n="st3">Certificates</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 data-i18n="sk_h">Skills</h2>
+  <p class="sub" data-i18n="sk_sub">What I can do</p>
+  <div class="grid">
+    <div class="card"><div class="ico">💻</div><h3 data-i18n="s1">Web Development</h3><p data-i18n="s1d">Responsive, fast and modern websites.</p></div>
+    <div class="card"><div class="ico">🎨</div><h3 data-i18n="s2">Graphic Design</h3><p data-i18n="s2d">Logos, posters and social media designs.</p></div>
+    <div class="card"><div class="ico">🖥️</div><h3>COE</h3><p data-i18n="s3d">Professional skill in COE.</p></div>
+    <div class="card"><div class="ico">🎬</div><h3 data-i18n="s4">Photo &amp; Video Editing</h3><p data-i18n="s4d">Clean edits, color work and motion.</p></div>
+  </div>
+</section>
+
+<section id="languages">
+  <h2 data-i18n="lg_h">Languages</h2>
+  <p class="sub" data-i18n="lg_sub">I can communicate in</p>
+  <div class="chips">
+    <span data-i18n="l1">Bangla</span><span data-i18n="l2">Hindi</span><span data-i18n="l3">Japanese</span>
+    <span data-i18n="l4">English</span><span data-i18n="l5">Arabic</span><span data-i18n="l6">Nepali</span><span data-i18n="l7">Urdu</span>
+  </div>
+</section>
+
+<section id="certs">
+  <h2 data-i18n="ce_h">Certificates</h2>
+  <p class="sub" data-i18n="ce_sub">Education &amp; qualifications</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🎓</div><h3>HSC</h3><p data-i18n="c1d">Higher Secondary Certificate</p></div>
+    <div class="card"><div class="ico">🇯🇵</div><h3 data-i18n="c2">Japanese Language</h3><p data-i18n="c2d">Japanese language certificate</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 data-i18n="ct_h">Let's Connect</h2>
+  <p class="sub" data-i18n="ct_sub">Have a project in mind? Send me an email.</p>
+  <a class="mail" href="mailto:md.jubayerhossainmanna@gmail.com">md.jubayerhossainmanna@gmail.com</a>
+  <div class="row">
+    <a class="btn p" href="mailto:md.jubayerhossainmanna@gmail.com" data-i18n="ct_btn">Send Email</a>
+    <a class="btn s" href="https://github.com/SBJubayer" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer>© 2026 Manna Md Jubayer Hossain · <a href="https://github.com/SBJubayer" target="_blank" rel="noopener">GitHub</a></footer>
+
+<script>
+/* ---------- Language dictionary ---------- */
+const T = {
+  en: {},  // English text is already in the HTML
+  ja: {
+    nav_about:"紹介", nav_skills:"スキル", nav_lang:"言語", nav_certs:"資格", nav_contact:"連絡先",
+    tag:">_ ウェブ開発者", name:"マンナ・モハンマド・ジュバイヤー・ホサイン",
+    lead:"モダンなウェブサイトとビジュアルコンテンツを制作しています。コード、デザイン、テクノロジーが大好きな多言語クリエイターです。",
+    cta1:"一緒に仕事をする", cta2:"スキルを見る",
+    about_h:"私について", about_sub:"自己紹介",
+    about_p:"7つの言語を話すウェブ開発者です。コーディングに加えて、グラフィックデザイナー、写真・動画編集者としても活動し、アイデアをクリーンで創造的なデジタル作品に変えています。",
+    st1:"話せる言語", st2:"主なスキル", st3:"資格",
+    sk_h:"スキル", sk_sub:"できること",
+    s1:"ウェブ開発", s1d:"レスポンシブで高速、モダンなウェブサイト。",
+    s2:"グラフィックデザイン", s2d:"ロゴ、ポスター、SNS用デザイン。",
+    s3d:"COEに関する専門スキル。",
+    s4:"写真・動画編集", s4d:"きれいな編集、色補正、モーション。",
+    lg_h:"言語", lg_sub:"対応できる言語",
+    l1:"ベンガル語", l2:"ヒンディー語", l3:"日本語", l4:"英語", l5:"アラビア語", l6:"ネパール語", l7:"ウルドゥー語",
+    ce_h:"資格", ce_sub:"学歴・資格",
+    c1d:"高等中等教育修了証 (HSC)", c2:"日本語", c2d:"日本語の資格",
+    ct_h:"連絡先", ct_sub:"プロジェクトのご相談はメールでどうぞ。", ct_btn:"メールを送る"
+  }
+};
+const original = {};
+document.querySelectorAll("[data-i18n]").forEach(el => original[el.dataset.i18n] = el.innerHTML);
+
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    el.innerHTML = (l === "ja" && T.ja[k]) ? T.ja[k] : original[k];
+  });
+  document.getElementById("btnEn").classList.toggle("on", l === "en");
+  document.getElementById("btnJa").classList.toggle("on", l === "ja");
+  document.title = l === "ja" ? "マンナ・ジュバイヤー | ウェブ開発者" : "Manna Md Jubayer Hossain | Web Developer";
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+try { const s = localStorage.getItem("lang"); if (s === "ja") setLang("ja"); } catch (e) {}
+
+/* ---------- Falling code numbers ---------- */
+const rc = document.getElementById("rain"), rx = rc.getContext("2d");
+let cols, drops;
+function sizeRain() {
+  rc.width = innerWidth; rc.height = innerHeight;
+  cols = Math.floor(rc.width / 18); drops = Array(cols).fill(0).map(() => Math.random() * -50);
+}
+sizeRain(); addEventListener("resize", sizeRain);
+setInterval(() => {
+  rx.fillStyle = "rgba(5,7,13,.13)"; rx.fillRect(0, 0, rc.width, rc.height);
+  rx.font = "15px Consolas, monospace";
+  for (let i = 0; i < cols; i++) {
+    rx.fillStyle = Math.random() > .93 ? "#8b5cf6" : "#38bdf8";
+    rx.fillText(Math.random() > .5 ? "1" : "0", i * 18, drops[i] * 18);
+    if (drops[i] * 18 > rc.height && Math.random() > .975) drops[i] = 0;
+    drops[i]++;
+  }
+}, 60);
+
+/* ---------- AI thinking brain ---------- */
+const bc = document.getElementById("brain"), bx = bc.getContext("2d");
+const W = bc.width, H = bc.height, nodes = [], edges = [], signals = [];
+function inBrain(x, y) {
+  const a = (x / .95) ** 2 + ((y + .1) / .68) ** 2 < 1;
+  const b = ((x - .5) / .38) ** 2 + ((y - .62) / .2) ** 2 < 1;
+  const c = ((x - .05) / .12) ** 2 + ((y - .72) / .28) ** 2 < 1;
+  return a || b || c;
+}
+while (nodes.length < 110) {
+  const x = Math.random() * 2 - 1, y = Math.random() * 1.6 - .85;
+  if (inBrain(x, y)) nodes.push({ x: W / 2 + x * W * .43, y: H / 2 + y * H * .5, p: Math.random() * 6 });
+}
+for (let i = 0; i < nodes.length; i++)
+  for (let j = i + 1; j < nodes.length; j++)
+    if (Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y) < 95) edges.push([i, j]);
+function brainLoop(t) {
+  bx.clearRect(0, 0, W, H);
+  const g = bx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, W * .5);
+  g.addColorStop(0, "rgba(139,92,246,.18)"); g.addColorStop(1, "rgba(5,7,13,0)");
+  bx.fillStyle = g; bx.fillRect(0, 0, W, H);
+  bx.lineWidth = 1;
+  edges.forEach(([i, j]) => {
+    bx.strokeStyle = "rgba(56,189,248,.22)";
+    bx.beginPath(); bx.moveTo(nodes[i].x, nodes[i].y); bx.lineTo(nodes[j].x, nodes[j].y); bx.stroke();
+  });
+  if (Math.random() < .25) signals.push({ e: edges[Math.floor(Math.random() * edges.length)], k: 0 });
+  for (let s = signals.length - 1; s >= 0; s--) {
+    const sg = signals[s], a = nodes[sg.e[0]], b = nodes[sg.e[1]];
+    sg.k += .03;
+    const x = a.x + (b.x - a.x) * sg.k, y = a.y + (b.y - a.y) * sg.k;
+    bx.fillStyle = "#c4b5fd"; bx.shadowColor = "#8b5cf6"; bx.shadowBlur = 12;
+    bx.beginPath(); bx.arc(x, y, 3, 0, 7); bx.fill(); bx.shadowBlur = 0;
+    if (sg.k >= 1) signals.splice(s, 1);
+  }
+  nodes.forEach(n => {
+    const r = 2.5 + Math.sin(t / 500 + n.p) * 1.3;
+    bx.fillStyle = "#38bdf8"; bx.beginPath(); bx.arc(n.x, n.y, r, 0, 7); bx.fill();
+  });
+  requestAnimationFrame(brainLoop);
+}
+requestAnimationFrame(brainLoop);
+
+/* ---------- Terminal typing ---------- */
+const lines = ["$ whoami", "> Jubayer — Web Developer", "$ ls skills/", "web_development  graphic_design", "COE  photo_video_editing", "$ echo $LANGUAGES", "bn hi ja en ar ne ur"];
+const tt = document.getElementById("termText"); let li = 0, ci = 0, out = "";
+function type() {
+  if (li >= lines.length) return;
+  if (ci < lines[li].length) { out += lines[li][ci++]; tt.textContent = out + "▌"; setTimeout(type, 38); }
+  else { out += "\n"; li++; ci = 0; setTimeout(type, 350); }
+}
+type();
+
+/* ---------- Counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count; let n = 0;
+  const id = setInterval(() => { n++; el.textContent = n; if (n >= end) clearInterval(id); }, 120);
+  io.unobserve(el);
+}), { threshold: .6 });
+document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
+</script>
 </body>
 </html>
