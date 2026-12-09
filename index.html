@@ -21,6 +21,12 @@
   .lang button { background:none; border:none; color:var(--mute); padding:6px 14px; cursor:pointer; font-size:.85rem; }
   .lang button.on { background:linear-gradient(135deg,var(--a),var(--b)); color:#fff; }
 
+  /* Highlighted FREE AI TOOLS nav option */
+  .links a.ai-link { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:20px; font-weight:600; font-size:.88rem; letter-spacing:.02em; white-space:nowrap; color:#fff; opacity:1; background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(139,92,246,.3)); border:1px solid rgba(139,92,246,.65); animation:aiGlow 2.8s ease-in-out infinite; transition:transform .2s; }
+  .links a.ai-link:hover { color:#fff; transform:translateY(-2px); }
+  .ai-link .free { font-size:.6rem; font-weight:700; letter-spacing:.08em; background:linear-gradient(135deg,var(--a),var(--b)); color:#fff; padding:2px 7px; border-radius:8px; }
+  @keyframes aiGlow { 0%,100% { box-shadow:0 0 8px rgba(139,92,246,.35); } 50% { box-shadow:0 0 20px rgba(56,189,248,.65); } }
+
   header { min-height:90vh; display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:20px; padding:40px 6%; }
   .tag { display:inline-block; font-family:Consolas,monospace; font-size:.85rem; color:var(--a); border:1px solid var(--line); background:var(--card); padding:5px 14px; border-radius:20px; margin-bottom:18px; }
   h1 { font-size:clamp(2rem,4.5vw,3.4rem); line-height:1.15; margin-bottom:16px; }
@@ -41,10 +47,9 @@
   h2 { font-size:1.9rem; text-align:center; margin-bottom:8px; }
   .sub { text-align:center; color:var(--mute); margin-bottom:36px; }
   .about { text-align:center; color:var(--mute); max-width:700px; margin:0 auto 34px; }
-  .stats, .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; text-align:center; transition:.25s; }
   .card:hover { transform:translateY(-6px); border-color:var(--a); box-shadow:0 8px 30px rgba(56,189,248,.12); }
-  .num { font-size:2.2rem; font-weight:700; color:var(--a); }
   .card .ico { font-size:2rem; margin-bottom:8px; }
   .card h3 { margin-bottom:6px; }
   .card p { color:var(--mute); font-size:.9rem; }
@@ -74,11 +79,51 @@
   footer { text-align:center; padding:30px; color:var(--mute); border-top:1px solid var(--line); }
   footer a { color:var(--a); text-decoration:none; }
 
+  /* FREE AI TOOLS page (shown only in ai-mode) */
+  #ai-tools { display:none; max-width:1100px; min-height:80vh; }
+  body.ai-mode #ai-tools { display:block; }
+  body.ai-mode > header, body.ai-mode > section:not(#ai-tools) { display:none; }
+  .ai-back { display:inline-block; color:var(--a); text-decoration:none; font-size:.9rem; margin-bottom:22px; }
+  .ai-back:hover { text-decoration:underline; }
+  #ai-tools h2 { font-size:clamp(1.8rem,4vw,2.6rem); }
+  #ai-tools h2 span { background:linear-gradient(135deg,var(--a),var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .ai-search { display:block; width:min(560px,100%); margin:0 auto 22px; padding:13px 20px; border-radius:30px; border:1px solid var(--line); background:var(--card); color:var(--txt); font-size:1rem; outline:none; transition:border-color .2s, box-shadow .2s; }
+  .ai-search:focus { border-color:var(--b); box-shadow:0 0 0 3px rgba(139,92,246,.25); }
+  .ai-cats { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:12px; }
+  .ai-cats button { background:var(--card); border:1px solid var(--line); color:var(--mute); padding:8px 16px; border-radius:20px; cursor:pointer; font-size:.85rem; transition:.2s; }
+  .ai-cats button:hover { color:var(--txt); border-color:var(--a); }
+  .ai-cats button.on { background:linear-gradient(135deg,var(--a),var(--b)); border-color:transparent; color:#fff; }
+  .ai-count { text-align:center; color:var(--mute); font-size:.85rem; margin-bottom:26px; }
+  .ai-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:18px; }
+  .tool { display:flex; flex-direction:column; gap:10px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; transition:.25s; }
+  .tool:hover { transform:translateY(-6px); border-color:var(--b); box-shadow:0 10px 32px rgba(139,92,246,.18); }
+  .tool .th { display:flex; align-items:center; gap:14px; }
+  .tool .lg { flex:none; width:44px; height:44px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; font-weight:700; color:#111; }
+  .tool .lg img { width:30px; height:30px; object-fit:contain; }
+  .tool h3 { font-size:1.05rem; line-height:1.25; margin-bottom:4px; }
+  .pill { display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.04em; color:#7ee787; border:1px solid rgba(126,231,135,.45); background:rgba(126,231,135,.08); padding:2px 9px; border-radius:10px; }
+  .tool .d { color:var(--txt); font-size:.9rem; opacity:.92; }
+  .tool .b { color:var(--mute); font-size:.85rem; }
+  .tool .b strong { color:var(--a); font-weight:600; }
+  .tool .x { color:var(--mute); font-size:.78rem; border-left:2px solid var(--line); padding-left:10px; }
+  .tool .visit { margin:auto 0 0; padding:10px 18px; text-align:center; font-size:.9rem; }
+  .ai-empty { grid-column:1/-1; text-align:center; color:var(--mute); padding:40px 10px; }
+  .ai-note { text-align:center; color:var(--mute); font-size:.8rem; margin-top:34px; }
+
   @media (max-width:900px) {
     header { grid-template-columns:1fr; text-align:center; }
     header p.lead, .term { margin-left:auto; margin-right:auto; }
     .term { text-align:left; }
     .links a { display:none; }
+    .links a.ai-link { display:inline-flex; }
+  }
+  @media (max-width:520px) {
+    nav { padding:12px 4%; }
+    .logo { font-size:.95rem; white-space:nowrap; }
+    .links { gap:8px; }
+    .links a.ai-link { font-size:.72rem; padding:5px 9px; gap:5px; }
+    .ai-link .free { font-size:.55rem; padding:2px 5px; }
+    .lang button { padding:6px 9px; font-size:.78rem; white-space:nowrap; }
   }
 </style>
 </head>
@@ -94,6 +139,7 @@
     <a href="#certs" data-i18n="nav_certs">Certificates</a>
     <a href="#fav" data-i18n="nav_fav">Favourites</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="#ai-tools" class="ai-link"><span data-i18n="nav_ai">✦ FREE AI TOOLS</span><span class="free" data-i18n="nav_free">FREE</span></a>
     <div class="lang">
       <button id="btnEn" class="on" onclick="setLang('en')">EN</button>
       <button id="btnJa" onclick="setLang('ja')">日本語</button>
@@ -119,12 +165,7 @@
 <section id="about">
   <h2 data-i18n="about_h">About Me</h2>
   <p class="sub" data-i18n="about_sub">Who I am</p>
-  <p class="about" data-i18n="about_p">I am a web developer who speaks seven languages. I love anime and Japanese culture. Besides coding, I work as a graphic designer, SEO specialist and photo and video editor, and I was trained by the Bangladesh Army.</p>
-  <div class="stats">
-    <div class="card"><div class="num" data-count="7">0</div><p data-i18n="st1">Languages Spoken</p></div>
-    <div class="card"><div class="num" data-count="5">0</div><p data-i18n="st2">Core Skills</p></div>
-    <div class="card"><div class="num" data-count="4">0</div><p data-i18n="st3">Certificates</p></div>
-  </div>
+  <p class="about" data-i18n="about_p">I am a web developer who speaks seven languages. I love anime and Japanese culture. Besides coding, I work as a graphic designer, SEO specialist and photo and video editor.</p>
 </section>
 
 <section id="skills">
@@ -135,7 +176,6 @@
     <div class="card"><div class="ico">🎨</div><h3 data-i18n="s2">Graphic Design</h3><p data-i18n="s2d">Logos, posters and social media designs.</p></div>
     <div class="card"><div class="ico">🔎</div><h3 data-i18n="s3">SEO</h3><p data-i18n="s3d">Search Engine Optimization to help websites rank higher.</p></div>
     <div class="card"><div class="ico">🎬</div><h3 data-i18n="s4">Photo &amp; Video Editing</h3><p data-i18n="s4d">Clean edits, color work and motion.</p></div>
-    <div class="card"><div class="ico">🎖️</div><h3 data-i18n="s5">Trained by Bangladesh Army</h3><p data-i18n="s5d">Discipline, teamwork and physical fitness.</p></div>
   </div>
 </section>
 
@@ -183,6 +223,18 @@
   </div>
 </section>
 
+<!-- FREE AI TOOLS page -->
+<section id="ai-tools">
+  <a class="ai-back" href="#" data-i18n="ai_back">← Back to portfolio</a>
+  <h2><span data-i18n="ai_h">Explore Free AI Tools</span></h2>
+  <p class="sub" data-i18n="ai_sub">Discover useful AI tools for coding, learning, creativity and productivity.</p>
+  <input id="aiSearch" class="ai-search" type="search" autocomplete="off" placeholder="Search AI tools..." aria-label="Search AI tools">
+  <div id="aiCats" class="ai-cats"></div>
+  <p id="aiCount" class="ai-count"></p>
+  <div id="aiGrid" class="ai-grid"></div>
+  <p class="ai-note" data-i18n="ai_note">Free plans change often. Last checked: December 2026. Always confirm current limits on each tool's official site. Logos are each site's own icon.</p>
+</section>
+
 <footer>© 2026 Manna Md Jubayer Hossain · <a href="https://github.com/SBJubayer" target="_blank" rel="noopener">GitHub</a></footer>
 
 <div id="gal" class="ov" onclick="if(event.target===this)closeGal()">
@@ -198,25 +250,27 @@
 const T = {
   ja: {
     nav_about:"紹介", nav_skills:"スキル", nav_lang:"言語", nav_certs:"資格", nav_fav:"お気に入り", nav_contact:"連絡先",
+    nav_ai:"✦ 無料AIツール", nav_free:"無料",
     tag:">_ ウェブ開発者", name:"マンナ・モハンマド・ジュバイヤー・ホサイン",
     lead:"モダンなウェブサイトとビジュアルコンテンツを制作しています。コード、デザイン、テクノロジーが大好きな多言語クリエイターです。",
     cta1:"一緒に仕事をする", cta2:"スキルを見る",
     about_h:"私について", about_sub:"自己紹介",
-    about_p:"7つの言語を話すウェブ開発者です。アニメと日本文化が大好きです。コーディングに加えて、グラフィックデザイナー、SEO、写真・動画編集の仕事をしており、バングラデシュ軍の訓練を受けています。",
-    st1:"話せる言語", st2:"主なスキル", st3:"資格",
+    about_p:"7つの言語を話すウェブ開発者です。アニメと日本文化が大好きです。コーディングに加えて、グラフィックデザイナー、SEO、写真・動画編集の仕事をしています。",
     sk_h:"スキル", sk_sub:"できること",
     s1:"ウェブ開発", s1d:"レスポンシブで高速、モダンなウェブサイト。",
     s2:"グラフィックデザイン", s2d:"ロゴ、ポスター、SNS用デザイン。",
     s3:"SEO", s3d:"検索エンジン最適化で、サイトの検索順位を高めます。",
     s4:"写真・動画編集", s4d:"きれいな編集、色補正、モーション。",
-    s5:"バングラデシュ軍の訓練", s5d:"規律、チームワーク、体力。",
     lg_h:"言語", lg_sub:"対応できる言語",
     l1:"ベンガル語", l2:"ヒンディー語", l3:"日本語", l4:"英語", l5:"アラビア語", l6:"ネパール語", l7:"ウルドゥー語",
     ce_h:"資格", ce_sub:"学歴・日本語試験",
     c1d:"高等中等教育修了証", c2d:"日本語能力試験", c3d:"日本語の試験", c4d:"日本語の試験",
     fv_h:"お気に入り", fv_sub:"フォルダをクリックして写真を見る",
     f1:"アニメ", f2:"バングラデシュ", f3:"日本", f4:"私の写真", f5:"コーディング", f6:"私の学校", f7:"私の写真撮影",
-    ct_h:"連絡先", ct_sub:"プロジェクトのご相談はメールでどうぞ。", ct_btn:"メールを送る"
+    ct_h:"連絡先", ct_sub:"プロジェクトのご相談はメールでどうぞ。", ct_btn:"メールを送る",
+    ai_back:"← ポートフォリオに戻る", ai_h:"無料AIツールを探す",
+    ai_sub:"コーディング、学習、クリエイティブ、生産性に役立つAIツールを見つけよう。",
+    ai_note:"無料プランの内容はよく変わります。最終確認: 2026年12月。利用前に必ず各ツールの公式サイトで最新の制限をご確認ください。ロゴは各サイト自身のアイコンです。"
   }
 };
 const original = {};
@@ -234,8 +288,189 @@ function setLang(l) {
   document.getElementById("btnJa").classList.toggle("on", l === "ja");
   document.title = l === "ja" ? "マンナ・ジュバイヤー | ウェブ開発者" : "Manna Md Jubayer Hossain | Web Developer";
   renderCounts();
+  renderAI();
   try { localStorage.setItem("lang", l); } catch (e) {}
 }
+
+/* ---------- FREE AI TOOLS ----------
+   To update a tool: edit its entry below (or delete the entry if it stops being free).
+   Fields: n=name, dom=domain for the logo, u=official URL, c=categories, b=badge,
+           e=description, w=best for, x=free-plan note, j=[Japanese description, best for, note]
+   Last checked: December 2026. */
+const AI_CATS = [
+  ["coding",       "AI for Coding & Programming",   "コーディング・プログラミング向けAI"],
+  ["research",     "AI for Research & Learning",    "リサーチ・学習向けAI"],
+  ["writing",      "AI for Writing & Content",      "文章・コンテンツ作成向けAI"],
+  ["image",        "AI for Image Generation",       "画像生成AI"],
+  ["video",        "AI for Video Creation",         "動画制作AI"],
+  ["audio",        "AI for Voice & Audio",          "音声・オーディオAI"],
+  ["productivity", "AI for Productivity",           "生産性向上AI"],
+  ["math",         "AI for Mathematics & Education","数学・教育向けAI"]
+];
+const AI_BADGE = { plan:["Free Plan","無料プラン"], access:["Free Access","無料で利用可"], teachers:["Free for Teachers","教員は無料"] };
+const AI_UI = {
+  en:{ all:"All", ph:"Search AI tools...", best:"Best for", visit:"Visit official site", none:"No tools match your search.", count:n => n + (n === 1 ? " tool" : " tools") },
+  ja:{ all:"すべて", ph:"AIツールを検索...", best:"おすすめ用途", visit:"公式サイトを開く", none:"該当するツールがありません。", count:n => n + "件" }
+};
+const AI_TOOLS = [
+  { n:"ChatGPT", dom:"chatgpt.com", u:"https://chatgpt.com", c:["writing","research","coding"], b:"plan",
+    e:"OpenAI's general AI assistant for chat, writing, analysis and images.", w:"Everyday questions, drafting and brainstorming",
+    x:"Free tier has separate limits for files, images and some tools. Ads may appear.",
+    j:["OpenAIの汎用AIアシスタント。会話、文章作成、分析、画像生成に対応。","日常の質問、下書き、アイデア出し","無料プランでは、ファイル、画像、一部ツールに利用上限があります。広告が表示される場合があります。"] },
+  { n:"Claude", dom:"claude.ai", u:"https://claude.ai", c:["writing","coding","research"], b:"plan",
+    e:"Anthropic's AI assistant, strong at writing, coding and analysing documents.", w:"Long-form writing, coding help, document analysis",
+    x:"Free plan has session-based usage limits.",
+    j:["Anthropicが開発したAIアシスタント。文章、コード、資料の分析が得意。","長文の文章作成、コーディング、文書の分析","無料プランにはセッションごとの利用上限があります。"] },
+  { n:"Google Gemini", dom:"gemini.google.com", u:"https://gemini.google.com", c:["research","writing"], b:"plan",
+    e:"Google's AI assistant for answers, writing, images and working with Google apps.", w:"Research, brainstorming, Google-connected tasks",
+    x:"Higher limits and advanced features need a paid Google AI plan.",
+    j:["Googleの汎用AIアシスタント。調べもの、文章作成、画像生成に対応。","調べもの、アイデア出し、Googleサービスとの連携","高度な機能や上限の緩和にはGoogle AIの有料プランが必要です。"] },
+  { n:"Microsoft Copilot", dom:"copilot.microsoft.com", u:"https://copilot.microsoft.com", c:["writing","productivity"], b:"plan",
+    e:"Microsoft's free AI assistant on the web, mobile and Windows. Chat, write and create images.", w:"Quick questions, summaries, brainstorming",
+    x:"Core experience is free. Microsoft 365 paid plans add more.",
+    j:["Microsoftの無料AIアシスタント。ウェブ、モバイル、Windowsで質問、文章作成、画像生成ができます。","質問、要約、ブレインストーミング","基本機能は無料です。Microsoft 365の有料プランでさらに多くの機能が使えます。"] },
+  { n:"Perplexity", dom:"perplexity.ai", u:"https://www.perplexity.ai", c:["research"], b:"plan",
+    e:"An AI answer engine that gives cited answers from the web.", w:"Researching with sources you can check",
+    x:"Free plan limits Pro searches and deep research.",
+    j:["出典付きで答えるAI検索エンジン。","出典を確認しながらの調べもの","無料プランでは、Pro検索やディープリサーチに回数制限があります。"] },
+  { n:"NotebookLM", dom:"notebooklm.google.com", u:"https://notebooklm.google.com", c:["research","productivity","math"], b:"plan",
+    e:"Upload your own documents and ask questions or get summaries based only on them.", w:"Studying, organising papers and notes",
+    x:"Free plan caps sources per notebook. Google's help pages also call it Gemini Notebook.",
+    j:["自分の資料(PDFや文書など)をアップロードして、その内容をもとに質問や要約ができるAIノート。","勉強、論文や資料の整理、要約","無料プランはノートブックごとのソース数に上限があります。Googleのヘルプでは「Gemini Notebook」とも呼ばれています。"] },
+  { n:"GitHub Copilot", dom:"github.com", u:"https://github.com/features/copilot", c:["coding"], b:"plan",
+    e:"AI coding assistant inside your editor and on GitHub.", w:"Code completion, explaining code, debugging help",
+    x:"Free plan has a limited AI credit allowance. Check your usage settings on GitHub.",
+    j:["エディタやGitHub上で使えるAIコーディング支援。","コード補完、コードの説明、バグ修正の相談","無料プランのAIクレジットは限られています。GitHubで利用状況の設定を確認してください。"] },
+  { n:"Google AI Studio", dom:"aistudio.google.com", u:"https://aistudio.google.com", c:["coding"], b:"access",
+    e:"Browser tool to try Google's Gemini models, build prompts and get an API key.", w:"Prototyping prompts and AI app experiments",
+    x:"AI Studio use is free. The Gemini API free tier has rate limits and may use your inputs to improve Google products.",
+    j:["GoogleのGeminiモデルを試せるブラウザ版ツール。プロンプトの試作やAPIキーの取得に使えます。","プロンプトの試作、AIアプリの実験","AI Studioの利用は無料です。Gemini APIの無料枠にはレート制限があり、入力が製品改善に使われる場合があります。"] },
+  { n:"Hugging Face", dom:"huggingface.co", u:"https://huggingface.co", c:["coding","research"], b:"plan",
+    e:"Open platform with AI models, datasets and live demos (Spaces).", w:"Exploring open models and trying demos",
+    x:"Free account. Free Spaces and GPU quotas are limited and have changed recently.",
+    j:["AIモデル、データセット、デモ(Spaces)が集まるオープンなプラットフォーム。","オープンなAIモデルの探索、デモの試用","無料アカウントで利用できます。SpacesやGPUの無料枠は制限があり、最近変更されています。"] },
+  { n:"DeepSeek", dom:"deepseek.com", u:"https://chat.deepseek.com", c:["coding","research"], b:"access",
+    e:"DeepSeek's AI chat for questions, writing and coding.", w:"Coding questions and step-by-step reasoning",
+    x:"Web chat is free. Check DeepSeek's terms and data policy before use.",
+    j:["DeepSeekのAIチャット。質問、文章作成、コード作成に対応。","コードの質問、段階的な推論が必要なタスク","ウェブチャットは無料です。利用前に利用規約とデータの扱いを確認してください。"] },
+  { n:"Canva", dom:"canva.com", u:"https://www.canva.com", c:["image","productivity"], b:"plan",
+    e:"Design tool with AI features for images, text and layouts.", w:"Social posts, posters and presentations",
+    x:"Free plan includes a limited monthly AI allowance.",
+    j:["デザインツール。AI機能で画像、文章、レイアウトを作れます。","SNS投稿、ポスター、プレゼン資料","無料プランのAI機能は月ごとの利用枠が限られています。"] },
+  { n:"Adobe Firefly", dom:"firefly.adobe.com", u:"https://firefly.adobe.com", c:["image","video"], b:"plan",
+    e:"Adobe's generative AI for images, video and audio.", w:"Image generation and design assets",
+    x:"Free plan gives limited daily generations.",
+    j:["Adobeの生成AI。画像、動画、音声の生成に対応。","画像生成、デザイン素材の作成","無料プランは1日あたりの生成回数が限られています。"] },
+  { n:"Ideogram", dom:"ideogram.ai", u:"https://ideogram.ai", c:["image"], b:"plan",
+    e:"AI image generator known for readable text inside images.", w:"Logos, posters and text-heavy designs",
+    x:"Free plan has limited credits. Free images are public by default.",
+    j:["文字入りの画像が得意な画像生成AI。","ロゴ、ポスター、文字入りデザイン","無料プランのクレジットは限られ、生成した画像は既定で公開されます。"] },
+  { n:"Microsoft Designer", dom:"designer.microsoft.com", u:"https://designer.microsoft.com", c:["image"], b:"plan",
+    e:"Microsoft's design and AI image tool for graphics and social posts.", w:"Social graphics, invitations, quick designs",
+    x:"Free to use with limits. Microsoft 365 subscribers get more.",
+    j:["Microsoftのデザイン/AI画像生成ツール。","SNS画像、招待状、簡単なデザイン","無料で使えますが制限があります。Microsoft 365でさらに利用できます。"] },
+  { n:"Leonardo.Ai", dom:"leonardo.ai", u:"https://leonardo.ai", c:["image"], b:"plan",
+    e:"AI image generator strong at illustration and concept art.", w:"Characters, concept art and illustrations",
+    x:"Free plan gives 150 tokens per day. Free-plan images are public.",
+    j:["イラストやコンセプトアートに強い画像生成AI。","キャラクター、コンセプトアート、イラスト","無料プランは1日150トークンで、無料プランの画像は公開されます。"] },
+  { n:"CapCut", dom:"capcut.com", u:"https://www.capcut.com", c:["video"], b:"plan",
+    e:"Video editor with AI tools such as auto captions.", w:"Short videos and captioned clips",
+    x:"Free plan has limited AI credits. Some features and exports need Pro.",
+    j:["自動字幕などのAI機能を備えた動画編集ツール。","ショート動画、字幕付き動画の編集","無料プランのAIクレジットは限られ、一部の機能や書き出しにはProが必要です。"] },
+  { n:"Kling AI", dom:"kling.ai", u:"https://kling.ai", c:["video"], b:"plan",
+    e:"AI video generator that turns text or images into short clips.", w:"Generating short video clips",
+    x:"Free credits are limited and free-plan videos carry a watermark.",
+    j:["テキストや画像から短い動画を作るAI動画生成ツール。","短い動画クリップの生成","無料クレジットは限られ、無料プランの動画には透かしが入ります。"] },
+  { n:"ElevenLabs", dom:"elevenlabs.io", u:"https://elevenlabs.io", c:["audio"], b:"plan",
+    e:"AI voice tool for natural text-to-speech, sound effects and music.", w:"Voiceovers and narration",
+    x:"Free plan has 10,000 credits per month. Non-commercial use only, with attribution.",
+    j:["自然な読み上げ(テキスト音声変換)、効果音、音楽を作れるAI音声ツール。","ナレーション、読み上げ音声","無料プランは月10,000クレジット。商用利用は不可で、公開時はクレジット表記が必要です。"] },
+  { n:"Suno", dom:"suno.com", u:"https://suno.com", c:["audio"], b:"plan",
+    e:"AI music generator that creates songs from a text prompt.", w:"Song ideas and demos",
+    x:"Free daily credits. Free-plan songs are for non-commercial use only.",
+    j:["プロンプトから曲を作るAI音楽生成ツール。","曲のアイデア、デモ作成","毎日無料クレジットがあります。無料プランの曲は非商用利用のみです。"] },
+  { n:"Otter.ai", dom:"otter.ai", u:"https://otter.ai", c:["audio","productivity"], b:"plan",
+    e:"Transcribes meetings and audio, then summarises them.", w:"Meeting notes and lecture transcripts",
+    x:"Free Basic plan has limited monthly transcription minutes.",
+    j:["会議や音声を文字起こしし、要約するAIツール。","会議メモ、講義の文字起こし","無料のBasicプランは月ごとの文字起こし時間に上限があります。"] },
+  { n:"Gamma", dom:"gamma.app", u:"https://gamma.app", c:["productivity"], b:"plan",
+    e:"Generates presentations, documents and web pages from a text prompt.", w:"Drafting slide decks quickly",
+    x:"Free plan uses limited AI credits and keeps Gamma branding.",
+    j:["テキストからスライド、文書、Webページを作るAIツール。","プレゼン資料の下書き","無料プランは限られたAIクレジットで利用でき、Gammaのブランド表示が入ります。"] },
+  { n:"Wolfram|Alpha", dom:"wolframalpha.com", u:"https://www.wolframalpha.com", c:["math"], b:"access",
+    e:"Computational engine that calculates answers for maths, units, data and more.", w:"Calculations, graphs and fact checks",
+    x:"Answers are free. Step-by-step solutions need the Pro plan.",
+    j:["数学、単位換算、データなどを計算して答えを出す計算知識エンジン。","数学の計算、グラフ、事実データの確認","答えは無料です。ステップごとの解説はProプランが必要です。"] },
+  { n:"Photomath", dom:"photomath.com", u:"https://photomath.com", c:["math"], b:"plan",
+    e:"Scan a maths problem with your camera and see how to solve it.", w:"Checking how to solve equations",
+    x:"Core step-by-step solutions for equations are free. Extra features need Plus.",
+    j:["カメラで問題を読み取り、解き方を表示する数学アプリ。","方程式の解き方の確認","方程式の基本的なステップ解説は無料です。追加機能はPlusプランが必要です。"] },
+  { n:"Khanmigo", dom:"khanmigo.ai", u:"https://www.khanmigo.ai", c:["math"], b:"teachers",
+    e:"Khan Academy's AI assistant that helps teachers plan lessons and make materials.", w:"Lesson plans, rubrics and class materials",
+    x:"Free for teachers. Student access is through schools or a paid plan.",
+    j:["カーン・アカデミーのAIアシスタント。教員の授業準備を支援します。","授業計画、ルーブリック、教材づくり","教員は無料です。生徒の利用は学校の導入または有料プランが必要です。"] }
+];
+let aiCat = "all", aiQuery = "";
+
+function renderAI() {
+  const ui = AI_UI[LANG === "ja" ? "ja" : "en"], ji = LANG === "ja" ? 1 : 0;
+  const search = document.getElementById("aiSearch");
+  search.placeholder = ui.ph;
+
+  const cats = document.getElementById("aiCats"); cats.innerHTML = "";
+  [["all", ui.all, ui.all]].concat(AI_CATS).forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = LANG === "ja" ? c[2] : c[1];
+    if (aiCat === c[0]) b.className = "on";
+    b.onclick = () => { aiCat = c[0]; renderAI(); };
+    cats.appendChild(b);
+  });
+
+  const q = aiQuery.trim().toLowerCase();
+  const list = AI_TOOLS.filter(t => {
+    if (aiCat !== "all" && t.c.indexOf(aiCat) < 0) return false;
+    if (!q) return true;
+    const hay = [t.n, t.e, t.w, t.x, t.j[0], t.j[1], t.j[2]].concat(t.c.map(id => AI_CATS.find(k => k[0] === id).slice(1).join(" "))).join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+  document.getElementById("aiCount").textContent = ui.count(list.length);
+
+  const grid = document.getElementById("aiGrid"); grid.innerHTML = "";
+  if (!list.length) {
+    const p = document.createElement("p"); p.className = "ai-empty"; p.textContent = ui.none; grid.appendChild(p); return;
+  }
+  list.forEach(t => {
+    const card = document.createElement("div"); card.className = "tool";
+
+    const th = document.createElement("div"); th.className = "th";
+    const lg = document.createElement("div"); lg.className = "lg";
+    const img = document.createElement("img");
+    img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+    img.src = "https://www.google.com/s2/favicons?domain=" + t.dom + "&sz=128";
+    img.onerror = () => { lg.textContent = t.n.charAt(0); };
+    lg.appendChild(img);
+    const head = document.createElement("div");
+    const h3 = document.createElement("h3"); h3.textContent = t.n;
+    const pill = document.createElement("span"); pill.className = "pill"; pill.textContent = AI_BADGE[t.b][ji];
+    head.appendChild(h3); head.appendChild(pill);
+    th.appendChild(lg); th.appendChild(head);
+
+    const d = document.createElement("p"); d.className = "d"; d.textContent = ji ? t.j[0] : t.e;
+    const b = document.createElement("p"); b.className = "b";
+    const st = document.createElement("strong"); st.textContent = ui.best + ": ";
+    b.appendChild(st); b.appendChild(document.createTextNode(ji ? t.j[1] : t.w));
+    const x = document.createElement("p"); x.className = "x"; x.textContent = ji ? t.j[2] : t.x;
+
+    const a = document.createElement("a");
+    a.className = "btn p visit"; a.href = t.u; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.textContent = ui.visit + " ↗"; a.setAttribute("aria-label", ui.visit + ": " + t.n);
+
+    card.appendChild(th); card.appendChild(d); card.appendChild(b); card.appendChild(x); card.appendChild(a);
+    grid.appendChild(card);
+  });
+}
+document.getElementById("aiSearch").addEventListener("input", e => { aiQuery = e.target.value; renderAI(); });
+renderAI();
 
 /* ---------- Favourites: photos are read from images/<folder>/ in this repo ---------- */
 const REPO = "SBJubayer/my-first-website", BRANCH = "main";
@@ -353,7 +588,7 @@ function brainLoop(t) {
 requestAnimationFrame(brainLoop);
 
 /* ---------- Terminal typing ---------- */
-const lines = ["$ whoami", "> Jubayer - Web Developer", "$ ls skills/", "web_development  graphic_design", "SEO  photo_video_editing", "army_training", "$ echo $LANGUAGES", "bn hi ja en ar ne ur"];
+const lines = ["$ whoami", "> Jubayer - Web Developer", "$ ls skills/", "web_development  graphic_design", "SEO  photo_video_editing", "$ echo $LANGUAGES", "bn hi ja en ar ne ur"];
 const tt = document.getElementById("termText"); let li = 0, ci = 0, out = "";
 function type() {
   if (li >= lines.length) return;
@@ -362,14 +597,17 @@ function type() {
 }
 type();
 
-/* ---------- Counters ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const el = e.target, end = +el.dataset.count; let n = 0;
-  const id = setInterval(() => { n++; el.textContent = n; if (n >= end) clearInterval(id); }, 120);
-  io.unobserve(el);
-}), { threshold: .6 });
-document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
+/* ---------- Page routing: #ai-tools shows the FREE AI TOOLS page ---------- */
+function route() {
+  const ai = location.hash === "#ai-tools";
+  document.body.classList.toggle("ai-mode", ai);
+  if (ai) { window.scrollTo(0, 0); return; }
+  if (location.hash) {
+    try { const el = document.querySelector(location.hash); if (el) setTimeout(() => el.scrollIntoView(), 0); } catch (e) {}
+  }
+}
+addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
